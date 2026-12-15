@@ -6,6 +6,9 @@ export const dynamic = 'force-dynamic'
 const TWITTER_BEARER_TOKEN = process.env.TWITTER_BEARER_TOKEN
 const TWITTER_USERNAME = process.env.TWITTER_USERNAME || 'sussweatshop'
 
+const SUCCESS_CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=600'
+const ERROR_CACHE_CONTROL = 'no-store'
+
 interface TwitterUser {
   id: string
   name: string
@@ -43,6 +46,7 @@ export async function GET() {
         headers: {
           Authorization: `Bearer ${TWITTER_BEARER_TOKEN}`,
         },
+        next: { revalidate: 300 },
       }
     )
 
@@ -95,7 +99,10 @@ export async function GET() {
         : undefined,
     }))
 
-    return NextResponse.json({ tweets })
+    return NextResponse.json(
+      { tweets },
+      { headers: { 'Cache-Control': SUCCESS_CACHE_CONTROL } }
+    )
   } catch (error) {
     console.error('Twitter API error:', error)
     return NextResponse.json(
@@ -103,7 +110,7 @@ export async function GET() {
         tweets: [],
         error: 'Failed to fetch tweets',
       },
-      { status: 500 }
+      { status: 500, headers: { 'Cache-Control': ERROR_CACHE_CONTROL } }
     )
   }
 }

@@ -78,8 +78,14 @@ describe('GET /api/twitter', () => {
 
     expect(res.status).toBe(200)
     expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock.mock.calls[0][1]).toEqual(
+      expect.objectContaining({ next: { revalidate: 300 } })
+    )
     // Second call should hit the user's timeline by id returned from the first call.
     expect(fetchMock.mock.calls[1][0]).toContain('/users/42/tweets')
+    expect(res.headers.get('Cache-Control')).toBe(
+      'public, s-maxage=300, stale-while-revalidate=600'
+    )
     expect(data.tweets).toHaveLength(1)
     expect(data.tweets[0]).toMatchObject({
       id: '100',
@@ -102,5 +108,7 @@ describe('GET /api/twitter', () => {
     expect(res.status).toBe(500)
     expect(data.tweets).toEqual([])
     expect(data.error).toBeDefined()
+    expect(res.headers.get('Cache-Control')).toBe('no-store')
+    expect(res.headers.get('Cache-Control')).not.toContain('s-maxage')
   })
 })
