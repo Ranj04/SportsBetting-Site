@@ -5,7 +5,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=for-the-badge&logo=tailwind-css)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?style=for-the-badge&logo=tailwind-css)
 ![Vitest](https://img.shields.io/badge/Vitest-tested-6E9F18?style=for-the-badge&logo=vitest)
 ![Vercel](https://img.shields.io/badge/Deployed-Vercel-black?style=for-the-badge&logo=vercel)
 
@@ -121,13 +121,12 @@ sussweatshop/
 │   ├── testimonials/page.tsx       # Discord-sourced testimonials + lightbox
 │   ├── layout.tsx                  # Root layout (Sidebar, ScrollReveal, Analytics)
 │   ├── page.tsx                    # Home
-│   └── globals.css                 # Theme + hand-written animations
+│   └── globals.css                 # Tailwind @theme (gold/crimson/carbon) + hand-written animations
 ├── components/                     # 17 components (Hero, WhopSection, TwitterFeed, …)
 ├── config/
 │   └── social-links.ts             # Social links + marketing stats
 ├── __tests__/api/                  # Vitest integration tests
 ├── public/                         # Logos & images
-├── tailwind.config.ts              # Custom gold/crimson/carbon theme
 └── vercel.json
 ```
 
@@ -139,7 +138,7 @@ sussweatshop/
 |------|-------|
 | Framework | Next.js 16 (App Router), React 19 |
 | Language | TypeScript 5.3 |
-| Styling | Tailwind CSS 3.4 + custom CSS animations |
+| Styling | Tailwind CSS 4 + custom CSS animations |
 | Data | date-fns; live Twitter API v2 & Discord API v10 (no database) |
 | Testing | Vitest 4, ESLint (eslint-config-next) |
 | Hosting | Vercel + `@vercel/analytics` |
