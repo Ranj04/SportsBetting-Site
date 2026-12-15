@@ -2,7 +2,9 @@
 
 ## Quick Update Instructions
 
-Edit `components/SocialLinks.tsx` and update the URLs in the socialLinks array.
+Edit the exported `socialLinks` object in `config/social-links.ts`. The
+`components/SocialLinks.tsx` component imports that object and uses its Discord
+and Twitter URLs for the community cards.
 
 ## Link Format Examples
 
