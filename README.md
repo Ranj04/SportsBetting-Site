@@ -27,9 +27,6 @@
 
 ---
 
-
----
-
 ## 🏗️ Architecture
 
 This is a **Next.js 14 App Router** project. The frontend is fully static/SSR, and the two third-party integrations run as **serverless route handlers** so that API credentials stay server-side.
@@ -79,12 +76,13 @@ npm run dev                  # http://localhost:3000
 ```env
 # Twitter feed (optional — falls back to demo tweets if omitted)
 TWITTER_BEARER_TOKEN=your_bearer_token
-TWITTER_USERNAME=SusSweatShop
+TWITTER_USERNAME=sussweatshop
 
 # Discord testimonials (required for the /testimonials page)
 DISCORD_BOT_TOKEN=your_bot_token
+DISCORD_CHANNEL_ID=your_channel_id
 ```
-> The Discord channel ID is currently hardcoded in `app/api/discord/route.ts`.
+> `DISCORD_CHANNEL_ID` is optional and defaults to the current testimonials channel.
 
 ---
 
@@ -99,7 +97,7 @@ npm run test:watch
 
 Covered:
 - `__tests__/api/twitter.test.ts` — no-token fallback, successful two-step fetch + mapping, upstream error → 500
-- `__tests__/api/discord.test.ts` — no-token 500, message→testimonial mapping (bot/empty filtering, avatar URLs), upstream error passthrough
+- `__tests__/api/discord.test.ts` — no-token 500, message→testimonial mapping (bot/empty filtering, avatar URLs), upstream error handling
 
 ---
 
@@ -123,7 +121,7 @@ sussweatshop/
 │   ├── layout.tsx                  # Root layout (Sidebar, ScrollReveal, Analytics)
 │   ├── page.tsx                    # Home
 │   └── globals.css                 # Theme + hand-written animations
-├── components/                     # 15 components (Hero, WhopSection, TwitterFeed, …)
+├── components/                     # 17 components (Hero, WhopSection, TwitterFeed, …)
 ├── config/
 │   └── social-links.ts             # Social links + marketing stats
 ├── __tests__/api/                  # Vitest integration tests
