@@ -40,7 +40,7 @@ export default function Testimonials() {
             <span className="text-white"> SPEAK</span>
           </h2>
           <p className="text-silver max-w-2xl mx-auto">
-            Don't just take our word for it. See what our members are saying.
+            Don&apos;t just take our word for it. See what our members are saying.
           </p>
         </div>
 
@@ -52,10 +52,10 @@ export default function Testimonials() {
               className="card-metallic p-6 relative"
             >
               {/* Quote mark */}
-              <div className="absolute top-4 right-4 text-gold/20 text-6xl font-serif">"</div>
+              <div className="absolute top-4 right-4 text-gold/20 text-6xl font-serif">&quot;</div>
 
               <p className="text-white/90 text-sm leading-relaxed mb-6 relative z-10">
-                "{testimonial.quote}"
+                &quot;{testimonial.quote}&quot;
               </p>
 
               <div className="flex items-center justify-between">

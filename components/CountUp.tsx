@@ -47,9 +47,12 @@ export default function CountUp({ value, durationMs = 1400, className }: CountUp
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (prefersReduced || !('IntersectionObserver' in window)) {
-      setDisplay(target)
-      setDone(true)
-      return
+      // Jump straight to the final value on the next frame (no animation).
+      const frame = requestAnimationFrame(() => {
+        setDisplay(target)
+        setDone(true)
+      })
+      return () => cancelAnimationFrame(frame)
     }
 
     const observer = new IntersectionObserver(

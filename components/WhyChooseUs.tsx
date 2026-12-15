@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
             <span className="text-gold-gradient"> SUSSWEATSHOP?</span>
           </h2>
           <p className="text-silver max-w-2xl mx-auto">
-            Join the winning side. Here's what sets us apart from the rest.
+            Join the winning side. Here&apos;s what sets us apart from the rest.
           </p>
         </div>
 

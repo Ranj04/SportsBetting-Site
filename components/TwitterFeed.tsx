@@ -34,7 +34,7 @@ export default function TwitterFeed() {
         }
         const data = await response.json()
         setTweets(data.tweets || [])
-      } catch (err) {
+      } catch {
         setError('Unable to load tweets. Please check back later.')
         // Set demo tweets for display when API is not configured
         setTweets([

@@ -7,11 +7,13 @@ import { usePathname } from 'next/navigation'
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const [lastPathname, setLastPathname] = useState(pathname)
 
-  // Close sidebar when route changes
-  useEffect(() => {
+  // Close sidebar when route changes (adjust state during render instead of in an effect)
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname)
     setIsOpen(false)
-  }, [pathname])
+  }
 
   // Close sidebar on escape key
   useEffect(() => {
