@@ -30,10 +30,12 @@ describe('GET /api/discord', () => {
 
     expect(res.status).toBe(500)
     expect(data.error).toMatch(/not configured/i)
+    expect(res.headers.get('Cache-Control')).toBe('no-store')
   })
 
   it('maps Discord messages to testimonials, filtering bots and empty messages (success path)', async () => {
     process.env.DISCORD_BOT_TOKEN = 'bot-token'
+    delete process.env.DISCORD_CHANNEL_ID
 
     const messages = [
       {
@@ -79,6 +81,13 @@ describe('GET /api/discord', () => {
     const data = await res.json()
 
     expect(res.status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://discord.com/api/v10/channels/1425704967024414821/messages?limit=50',
+      expect.objectContaining({ next: { revalidate: 300 } })
+    )
+    expect(res.headers.get('Cache-Control')).toBe(
+      'public, s-maxage=300, stale-while-revalidate=600'
+    )
     expect(data.testimonials).toHaveLength(2)
 
     expect(data.testimonials[0]).toMatchObject({
@@ -94,13 +103,30 @@ describe('GET /api/discord', () => {
     expect(data.testimonials[1].images).toHaveLength(0)
   })
 
-  it('propagates the upstream error status when Discord returns a non-OK response (error path)', async () => {
+  it('uses DISCORD_CHANNEL_ID when configured', async () => {
     process.env.DISCORD_BOT_TOKEN = 'bot-token'
+    process.env.DISCORD_CHANNEL_ID = 'configured-channel'
+
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => [] })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const { GET } = await import('@/app/api/discord/route')
+    await GET()
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://discord.com/api/v10/channels/configured-channel/messages?limit=50',
+      expect.objectContaining({ next: { revalidate: 300 } })
+    )
+  })
+
+  it('returns 502 without throwing when Discord returns a non-JSON error body', async () => {
+    process.env.DISCORD_BOT_TOKEN = 'bot-token'
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
     const fetchMock = vi.fn().mockResolvedValueOnce({
       ok: false,
       status: 403,
-      json: async () => ({ message: 'Missing Access' }),
+      text: async () => '<html>Bad Gateway</html>',
     })
     vi.stubGlobal('fetch', fetchMock)
 
@@ -108,7 +134,14 @@ describe('GET /api/discord', () => {
     const res = await GET()
     const data = await res.json()
 
-    expect(res.status).toBe(403)
-    expect(data.error).toBeDefined()
+    expect(res.status).toBe(502)
+    expect(data.error).toBe('Failed to fetch messages from Discord')
+    expect(res.headers.get('Cache-Control')).toBe('no-store')
+    expect(res.headers.get('Cache-Control')).not.toContain('s-maxage')
+    expect(consoleError).toHaveBeenCalledWith(
+      'Discord API error:',
+      403,
+      '<html>Bad Gateway</html>'
+    )
   })
 })

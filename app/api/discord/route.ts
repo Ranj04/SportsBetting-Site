@@ -4,7 +4,10 @@ import { NextResponse } from 'next/server'
 export const dynamic = 'force-dynamic'
 
 const DISCORD_BOT_TOKEN = process.env.DISCORD_BOT_TOKEN
-const CHANNEL_ID = '1425704967024414821'
+const CHANNEL_ID = process.env.DISCORD_CHANNEL_ID || '1425704967024414821'
+
+const SUCCESS_CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=600'
+const ERROR_CACHE_CONTROL = 'no-store'
 
 interface DiscordAttachment {
   id: string
@@ -53,7 +56,7 @@ export async function GET() {
   if (!DISCORD_BOT_TOKEN) {
     return NextResponse.json(
       { error: 'Discord bot token not configured' },
-      { status: 500 }
+      { status: 500, headers: { 'Cache-Control': ERROR_CACHE_CONTROL } }
     )
   }
 
@@ -65,16 +68,16 @@ export async function GET() {
           Authorization: `Bot ${DISCORD_BOT_TOKEN}`,
           'Content-Type': 'application/json',
         },
-        next: { revalidate: 0 }, // No cache, always fetch fresh
+        next: { revalidate: 300 },
       }
     )
 
     if (!response.ok) {
-      const errorData = await response.json()
-      console.error('Discord API error:', errorData)
+      const errorBody = await response.text()
+      console.error('Discord API error:', response.status, errorBody.slice(0, 500))
       return NextResponse.json(
         { error: 'Failed to fetch messages from Discord' },
-        { status: response.status }
+        { status: 502, headers: { 'Cache-Control': ERROR_CACHE_CONTROL } }
       )
     }
 
@@ -104,12 +107,15 @@ export async function GET() {
         timestamp: msg.timestamp,
       }))
 
-    return NextResponse.json({ testimonials })
+    return NextResponse.json(
+      { testimonials },
+      { headers: { 'Cache-Control': SUCCESS_CACHE_CONTROL } }
+    )
   } catch (error) {
     console.error('Error fetching Discord messages:', error)
     return NextResponse.json(
       { error: 'Failed to fetch testimonials' },
-      { status: 500 }
+      { status: 500, headers: { 'Cache-Control': ERROR_CACHE_CONTROL } }
     )
   }
 }
