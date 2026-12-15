@@ -2,8 +2,8 @@
 
 <div align="center">
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
-![React](https://img.shields.io/badge/React-18-61dafb?style=for-the-badge&logo=react)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
+![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue?style=for-the-badge&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=for-the-badge&logo=tailwind-css)
 ![Vitest](https://img.shields.io/badge/Vitest-tested-6E9F18?style=for-the-badge&logo=vitest)
@@ -29,7 +29,7 @@
 
 ## 🏗️ Architecture
 
-This is a **Next.js 14 App Router** project. The frontend is fully static/SSR, and the two third-party integrations run as **serverless route handlers** so that API credentials stay server-side.
+This is a **Next.js 16 App Router** project. The frontend is fully static/SSR, and the two third-party integrations run as **serverless route handlers** so that API credentials stay server-side.
 
 ```
 Browser
@@ -61,7 +61,7 @@ Browser
 ## 🚀 Quick Start
 
 ### Prerequisites
-- **Node.js 18+**
+- **Node.js 20.19+** (CI uses Node 20)
 - (Optional) **Twitter Developer** Bearer Token for the live feed
 - (Optional) **Discord Bot** Token for the testimonials page
 
@@ -93,6 +93,7 @@ Integration tests for the two API route handlers (success + fallback/error paths
 ```bash
 npm test          # run once
 npm run test:watch
+npm run lint      # ESLint (flat config in eslint.config.mjs)
 ```
 
 Covered:
@@ -136,11 +137,11 @@ sussweatshop/
 
 | Area | Stack |
 |------|-------|
-| Framework | Next.js 14 (App Router), React 18 |
+| Framework | Next.js 16 (App Router), React 19 |
 | Language | TypeScript 5.3 |
 | Styling | Tailwind CSS 3.4 + custom CSS animations |
 | Data | date-fns; live Twitter API v2 & Discord API v10 (no database) |
-| Testing | Vitest |
+| Testing | Vitest 4, ESLint (eslint-config-next) |
 | Hosting | Vercel + `@vercel/analytics` |
 
 ---
