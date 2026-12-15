@@ -52,7 +52,7 @@ export default function Sidebar() {
       {/* Menu Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-6 left-6 z-50 p-3 rounded-lg bg-carbon/80 backdrop-blur-sm border border-gold/30
+        className="fixed top-6 left-6 z-50 p-3 rounded-lg bg-carbon/80 backdrop-blur-xs border border-gold/30
                    hover:border-gold/60 transition-all duration-300 group"
         aria-label={isOpen ? 'Close menu' : 'Open menu'}
       >
@@ -74,7 +74,7 @@ export default function Sidebar() {
 
       {/* Overlay */}
       <div
-        className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300
+        className={`fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-300
                    ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         onClick={() => setIsOpen(false)}
       />
@@ -88,7 +88,7 @@ export default function Sidebar() {
         {/* Sidebar Header */}
         <div className="p-6 pt-20 border-b border-silver/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-dark
+            <div className="w-10 h-10 rounded-full bg-linear-to-br from-gold to-gold-dark
                           flex items-center justify-center">
               <span className="text-carbon font-bold text-lg">S</span>
             </div>

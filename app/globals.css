@@ -1,8 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-gold: #d4af37;
+  --color-gold-light: #e5c564;
+  --color-gold-dark: #b8960c;
+
+  --color-crimson: #8b1538;
+  --color-crimson-light: #a62626;
+  --color-crimson-dark: #5c0e24;
+
+  --color-navy: #002244;
+  --color-navy-light: #013369;
+  --color-navy-dark: #001529;
+
+  --color-carbon: #1a1a1a;
+  --color-carbon-light: #2d2d2d;
+  --color-carbon-dark: #0d0d0d;
+
+  --color-silver: #c0c0c0;
+  --color-silver-light: #e8e8e8;
+  --color-silver-dark: #a0a0a0;
+
+  --background-image-carbon-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23262626' fill-opacity='0.4' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: Oswald, Impact, sans-serif;
+
+  --animate-pulse-gold: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+
+  @keyframes pulse-gold {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   --gold: #D4AF37;
@@ -16,23 +82,35 @@
   --silver: #C0C0C0;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+/*
+  Element-level resets live in the base layer so Tailwind v4 utilities
+  (which are in a cascade layer) can still override them, as in v3.
+*/
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
 
-body {
-  background: var(--carbon-dark);
-  color: white;
-  font-family: 'Inter', system-ui, sans-serif;
+  body {
+    background: var(--carbon-dark);
+    color: white;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Tailwind v4 Preflight no longer sets a pointer cursor on buttons; keep v3 behaviour. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Carbon fiber texture background */

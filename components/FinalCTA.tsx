@@ -6,7 +6,7 @@ export default function FinalCTA() {
   return (
     <section className="py-20 px-4 relative overflow-hidden">
       {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gold/5 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-b from-transparent via-gold/5 to-transparent" />
 
       <div className="max-w-4xl mx-auto relative z-10">
         <div className="card-metallic p-8 md:p-12 border-gold/30 text-center">

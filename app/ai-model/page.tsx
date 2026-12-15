@@ -72,7 +72,7 @@ export default function AIModelPage() {
 
           {/* AI Model Pricing Note */}
           <div className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-gold/5 border border-gold/20">
-            <svg className="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <p className="text-silver text-sm">
@@ -150,7 +150,7 @@ export default function AIModelPage() {
               { step: '04', title: 'Delivery', desc: 'Winning picks are delivered to our community via Discord and Twitter in real-time.' },
             ].map((item, index) => (
               <div key={index} className="flex gap-6 items-start">
-                <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gold/20 border border-gold/40
+                <div className="shrink-0 w-12 h-12 rounded-lg bg-gold/20 border border-gold/40
                               flex items-center justify-center">
                   <span className="font-display text-gold font-bold">{item.step}</span>
                 </div>

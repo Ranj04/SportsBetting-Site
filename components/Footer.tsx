@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo / Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-dark
+            <div className="w-10 h-10 rounded-full bg-linear-to-br from-gold to-gold-dark
                           flex items-center justify-center">
               <span className="text-carbon font-bold text-lg">S</span>
             </div>

@@ -106,9 +106,9 @@ export default function TwitterFeed() {
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-carbon-light rounded-full" />
                   <div className="flex-1 space-y-3">
-                    <div className="h-4 bg-carbon-light rounded w-1/4" />
-                    <div className="h-4 bg-carbon-light rounded w-full" />
-                    <div className="h-4 bg-carbon-light rounded w-3/4" />
+                    <div className="h-4 bg-carbon-light rounded-sm w-1/4" />
+                    <div className="h-4 bg-carbon-light rounded-sm w-full" />
+                    <div className="h-4 bg-carbon-light rounded-sm w-3/4" />
                   </div>
                 </div>
               </div>
@@ -123,8 +123,8 @@ export default function TwitterFeed() {
               >
                 {/* Author Info */}
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark
-                                flex items-center justify-center overflow-hidden flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-linear-to-br from-gold to-gold-dark
+                                flex items-center justify-center overflow-hidden shrink-0">
                     <span className="text-carbon font-bold text-lg">S</span>
                   </div>
 
@@ -140,7 +140,7 @@ export default function TwitterFeed() {
                     </div>
 
                     {/* Tweet Text */}
-                    <p className="text-white/90 whitespace-pre-wrap break-words mb-4">
+                    <p className="text-white/90 whitespace-pre-wrap wrap-break-word mb-4">
                       {tweet.text}
                     </p>
 

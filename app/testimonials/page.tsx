@@ -139,7 +139,7 @@ export default function TestimonialsPage() {
                   <div className="p-5">
                     {/* Author */}
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center overflow-hidden">
+                      <div className="w-10 h-10 rounded-full bg-linear-to-br from-gold to-gold-dark flex items-center justify-center overflow-hidden">
                         {testimonial.author.avatar ? (
                           <Image
                             src={testimonial.author.avatar}

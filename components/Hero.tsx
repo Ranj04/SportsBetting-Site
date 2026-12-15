@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-carbon-dark via-carbon to-carbon-dark opacity-90" />
+      <div className="absolute inset-0 bg-linear-to-b from-carbon-dark via-carbon to-carbon-dark opacity-90" />
 
 
       <div className="relative z-10 text-center px-4 max-w-5xl mx-auto animate-hero-in">

@@ -14,15 +14,15 @@ export default function WhopBanner() {
                     transition-all duration-300 group relative overflow-hidden"
         >
           {/* Subtle shimmer effect on hover */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/5 to-transparent
-                         translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+          <div className="absolute inset-0 bg-linear-to-r from-transparent via-gold/5 to-transparent
+                         -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
 
           <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Left side - Icon and Text */}
             <div className="flex items-center gap-4">
               {/* Crown icon */}
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-gold/20 to-gold/5
-                            border border-gold/30 flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-linear-to-br from-gold/20 to-gold/5
+                            border border-gold/30 flex items-center justify-center shrink-0">
                 <span className="text-2xl md:text-3xl">👑</span>
               </div>
 

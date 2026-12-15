@@ -27,7 +27,7 @@ const leagues = [
 
 export default function SportsLeagues() {
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-transparent via-carbon-light/20 to-transparent">
+    <section className="py-20 px-4 bg-linear-to-b from-transparent via-carbon-light/20 to-transparent">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">

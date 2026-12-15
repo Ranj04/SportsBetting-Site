@@ -27,7 +27,7 @@ const premiumBenefits = [
 
 export default function WhopSection() {
   return (
-    <section className="py-20 px-4 relative overflow-hidden bg-gradient-to-b from-carbon-dark via-carbon/50 to-carbon-dark">
+    <section className="py-20 px-4 relative overflow-hidden bg-linear-to-b from-carbon-dark via-carbon/50 to-carbon-dark">
       {/* Subtle animated glow orbs - matching site's gold aesthetic */}
       <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-gold/5 rounded-full blur-3xl animate-float-slow" />
       <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-gold/8 rounded-full blur-3xl animate-float-medium" />
@@ -66,7 +66,7 @@ export default function WhopSection() {
             ].map((ember, i) => (
               <span
                 key={i}
-                className="absolute bottom-2 rounded-full bg-gradient-to-t from-gold-dark to-gold-light animate-ember"
+                className="absolute bottom-2 rounded-full bg-linear-to-t from-gold-dark to-gold-light animate-ember"
                 style={{
                   left: ember.left,
                   width: `${ember.size}px`,
@@ -98,8 +98,8 @@ export default function WhopSection() {
         <div className="card-metallic p-8 md:p-12 relative border border-gold/20 hover:border-gold/40 transition-all duration-500">
           {/* Card shimmer effect */}
           <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/5 to-transparent
-                           translate-x-[-100%] animate-[shimmer_4s_ease-in-out_infinite]" />
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-gold/5 to-transparent
+                           -translate-x-full animate-[shimmer_4s_ease-in-out_infinite]" />
           </div>
 
           <div className="grid lg:grid-cols-2 gap-10 items-center relative z-10">
@@ -114,8 +114,8 @@ export default function WhopSection() {
                   key={index}
                   className="flex items-start gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/20 to-gold/5
-                                border border-gold/20 flex items-center justify-center text-2xl flex-shrink-0
+                  <div className="w-12 h-12 rounded-xl bg-linear-to-br from-gold/20 to-gold/5
+                                border border-gold/20 flex items-center justify-center text-2xl shrink-0
                                 group-hover:border-gold/40 group-hover:from-gold/30 transition-all">
                     {benefit.icon}
                   </div>
@@ -133,10 +133,10 @@ export default function WhopSection() {
 
             {/* Right: CTA Area */}
             <div className="text-center lg:text-left">
-              <div className="p-8 rounded-2xl bg-gradient-to-br from-carbon to-carbon-dark border border-silver/10">
+              <div className="p-8 rounded-2xl bg-linear-to-br from-carbon to-carbon-dark border border-silver/10">
                 {/* Whop Logo/Brand */}
                 <div className="flex items-center justify-center lg:justify-start gap-3 mb-6">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold to-gold-dark
+                  <div className="w-14 h-14 rounded-xl bg-linear-to-br from-gold to-gold-dark
                                 flex items-center justify-center shadow-lg shadow-gold/20">
                     <svg className="w-8 h-8 text-carbon-dark" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
@@ -205,7 +205,7 @@ export default function WhopSection() {
         {/* AI Model Pricing Note */}
         <div className="mt-8 text-center">
           <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold/5 border border-gold/20">
-            <svg className="w-4 h-4 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
             <p className="text-silver text-sm">

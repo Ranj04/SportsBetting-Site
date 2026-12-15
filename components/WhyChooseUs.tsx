@@ -35,7 +35,7 @@ const features = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-carbon-dark via-carbon/50 to-carbon-dark">
+    <section className="py-20 px-4 bg-linear-to-b from-carbon-dark via-carbon/50 to-carbon-dark">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">

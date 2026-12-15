@@ -32,7 +32,7 @@ export default function StatsBar() {
   ]
 
   return (
-    <section className="py-6 bg-gradient-to-r from-carbon-dark via-carbon to-carbon-dark border-y border-gold/20">
+    <section className="py-6 bg-linear-to-r from-carbon-dark via-carbon to-carbon-dark border-y border-gold/20">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {statItems.map((stat, index) => (
