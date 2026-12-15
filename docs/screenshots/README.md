@@ -1,8 +1,9 @@
 # Screenshots
 
-Drop screenshots here so they render in the main project [`README.md`](../../README.md).
+Screenshots have not been captured yet. When they are available, save them in
+this directory using the intended filenames below.
 
-Expected files (referenced by the README):
+Intended files:
 
 | Filename | What to capture |
 |----------|-----------------|
